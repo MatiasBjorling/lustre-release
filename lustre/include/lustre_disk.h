@@ -243,6 +243,18 @@ static inline bool target_supports_large_nid(struct mgs_target_info *mti)
  * set briefly during the maintenance window, cleared as recovery completes
  */
 #define OBD_INCOMPAT_MAINT	0x00000800
+/** last_rcvd is authoritative in versioned osd-xfs record attributes */
+#define OBD_INCOMPAT_XFS_REC	0x00001000
+
+#define OSD_REC_FORMAT_XATTR	"trusted.osdrec.format"
+#define OSD_REC_FORMAT_VERSION	1
+#define OSD_REC_FORMAT_MIGRATING	1
+#define OSD_REC_FORMAT_READY	2
+
+struct osd_rec_format {
+	__le32 version;
+	__le32 state;
+};
 
 /* last_rcvd handling */
 static inline void lsd_le_to_cpu(struct lr_server_data *buf,
